@@ -1,0 +1,8 @@
+﻿.idea/
+**/target/
+*.log
+.env
+.env.*
+!.env.example
+infra/reference-app.jar
+infra/reference-migrations/
