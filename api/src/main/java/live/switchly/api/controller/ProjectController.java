@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import live.switchly.api.model.Environment;
 
 import java.util.List;
 import java.util.UUID;
@@ -40,5 +41,10 @@ public class ProjectController {
     @GetMapping("/projects/{projectId}")
     public Project getById(@PathVariable UUID projectId) {
         return projectService.getById(projectId);
+    }
+
+    @GetMapping("/projects/{projectId}/environments")
+    public List<Environment> getEnvironments(@PathVariable UUID projectId) {
+        return projectService.getEnvironments(projectId);
     }
 }
